@@ -1,0 +1,54 @@
+# Python / uv environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Node / Vite SOC dashboard artifacts
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+*.tsbuildinfo
+
+# Secrets, environment files & private keys/certs
+.env
+.env.*
+!.env.example
+.sentinel/
+*.secret
+*.token
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Local benchmark runs, audit logs & chain heads
+runs/
+*.jsonl
+*.jsonl.head
+*.head
+*.log
+
+# Internal evaluation & release preparation PDF reports
+docs/Phase_*.pdf
+docs/SentinelGuard_AI_*.pdf
+
+# Contest PDF documents kept local only
+docs/contest/Sentinel_Sandbox_Student_Guide.pdf
+docs/contest/ZeroTrust_AI_Problem_Summary.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

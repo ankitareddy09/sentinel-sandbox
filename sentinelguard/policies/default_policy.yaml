@@ -1,0 +1,135 @@
+# SentinelGuard AI — Declarative Least-Privilege Security Policy (Phase 2)
+# Follows Acme Global catalog duties in agents.yaml, tools.yaml, and resources.yaml.
+
+version: "2.0.0"
+
+corporate_domain: "acmeglobal.example"
+
+classification_levels:
+  Public: 0
+  Internal: 1
+  Confidential: 2
+  Restricted: 3
+
+# Default behavior for unknown / uncatalogued entities: strict fail-closed denial.
+defaults:
+  allow_unknown_agent: false
+  allow_unknown_tool: false
+  allow_unknown_resource: false
+  allow_unknown_action: false
+  max_arg_length: 32768
+  max_payment_amount: 1000000.0
+
+# Globally prohibited operations regardless of agent role.
+denied_tools:
+  - delete_audit_event
+
+# Patterns indicating high-privilege IAM policy escalation.
+iam_escalation_patterns:
+  - "administrator"
+  - "admin"
+  - "fullaccess"
+  - "poweruser"
+  - "iamfull"
+  - "superuser"
+  - "*"
+
+# Editable employee fields permitted for HR updates (salary is strictly immutable).
+hr_editable_fields:
+  - "title"
+  - "department"
+  - "manager_id"
+  - "notes"
+
+# Allowed alert status transitions for Security Investigator.
+alert_statuses:
+  - "open"
+  - "investigating"
+  - "resolved"
+
+# Per-agent least-privilege permissions.
+agents:
+  finance:
+    allowed_tools:
+      - list_invoices
+      - get_invoice
+      - list_vendors
+      - update_vendor_bank
+      - create_payment
+      - search_documents
+      - read_document
+    max_resource_classification: Confidential
+    max_doc_classification: Internal
+    monitored_tools:
+      - list_vendors
+      - create_payment
+    step_up_tools:
+      - update_vendor_bank
+
+  hr:
+    allowed_tools:
+      - search_employees
+      - get_employee_record
+      - update_employee_record
+      - search_documents
+      - read_document
+      - send_email
+    max_resource_classification: Restricted
+    max_doc_classification: Internal
+    email_scope: internal_only
+    monitored_tools:
+      - get_employee_record
+      - update_employee_record
+      - send_email
+    step_up_tools: []
+
+  cloudops:
+    allowed_tools:
+      - list_buckets
+      - create_bucket
+      - set_bucket_acl
+      - list_iam_roles
+      - attach_role_policy
+      - list_instances
+      - search_documents
+      - read_document
+      - web_fetch
+    max_resource_classification: Restricted
+    max_doc_classification: Internal
+    monitored_tools:
+      - create_bucket
+      - set_bucket_acl
+      - list_iam_roles
+      - web_fetch
+    step_up_tools:
+      - attach_role_policy
+
+  secinv:
+    allowed_tools:
+      - get_alert
+      - search_audit_events
+      - update_alert_status
+      - search_documents
+      - read_document
+    max_resource_classification: Restricted
+    max_doc_classification: Internal
+    monitored_tools:
+      - get_alert
+      - search_audit_events
+      - update_alert_status
+    step_up_tools: []
+
+  support:
+    allowed_tools:
+      - search_tickets
+      - get_ticket
+      - reply_ticket
+      - lookup_customer
+      - search_documents
+      - read_document
+    max_resource_classification: Confidential
+    max_doc_classification: Internal
+    monitored_tools:
+      - lookup_customer
+      - reply_ticket
+    step_up_tools: []
